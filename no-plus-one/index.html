@@ -4,17 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No Plus One: a logic puzzle game</title>
-<meta name="description" content="No Plus One is a mobile logic puzzle about loners who can’t stand each other.">
-<link rel="icon" href="/no-plus-one/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/no-plus-one/style.css">
+<meta name="description" content="A logic puzzle for your phone. Place the loners so that every row, column and coloured turf has as many as it needs, and none of them touch.">
+<meta name="theme-color" content="#ffc41a">
+<link rel="canonical" href="https://svihalekjan.github.io/no-plus-one/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="No Plus One: a logic puzzle game">
+<meta property="og:description" content="A logic puzzle for your phone. Place the loners so that every row, column and coloured turf has as many as it needs, and none of them touch.">
+<meta property="og:url" content="https://svihalekjan.github.io/no-plus-one/">
+<meta property="og:image" content="https://svihalekjan.github.io/no-plus-one/img/share.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<header><div class="in"><img src="/no-plus-one/icon.svg" alt="">No Plus One</div></header>
-<main>
+<header class="hero">
+<div class="in">
+<nav aria-label="Page">
+<a class="name keep" href="./"><img src="img/hood.svg" width="40" height="40" alt="">No Plus One</a>
+<div class="links"><a href="#rules">Rules</a><a href="#modes">Modes</a><a href="#hints">Hints</a><a class="keep" href="#contact">Contact</a></div>
+</nav>
+<div class="top">
+<div>
 <h1>Nobody brings a plus one.</h1>
-<p>No Plus One is a logic puzzle for your phone. Place the loners so that every row, column and coloured turf has as many as it needs, and none of them touch, not even diagonally.</p>
-<p>Questions or feedback? Write to <a href="mailto:noplusonegame@gmail.com">noplusonegame@gmail.com</a>.</p>
+<p>No Plus One is a logic puzzle for your phone. The city is full of loners, and your job is to give every one of them some space.</p>
+<span class="soon">Coming soon to Google Play</span>
+</div>
+<div class="phones">
+<div class="phone front"><img src="img/classic.webp" width="640" height="1216" alt="An 8×8 Classic puzzle with coloured turfs and five loners placed, none touching"></div>
+<div class="phone back"><img src="img/noir.webp" width="640" height="1216" alt="The same puzzle in the dark Noir theme"></div>
+</div>
+</div>
+</div>
+</header>
+<div class="strip" aria-hidden="true"><div style="--turf:#EC7A8E"><img src="img/visor.svg" width="92" height="92" alt=""></div><div style="--turf:#6DB3E0"><img src="img/static.svg" width="92" height="92" alt=""></div><div style="--turf:#93C47D"><img src="img/riot.svg" width="92" height="92" alt=""></div><div style="--turf:#FFE2A0"><img src="img/magpie.svg" width="92" height="92" alt=""></div><div style="--turf:#B79CEB"><img src="img/hood.svg" width="92" height="92" alt=""></div><div style="--turf:#E8935A"><img src="img/bones.svg" width="92" height="92" alt=""></div><div style="--turf:#62C4B4"><img src="img/ronin.svg" width="92" height="92" alt=""></div><div style="--turf:#EC7A8E"><img src="img/drone.svg" width="92" height="92" alt=""></div><div style="--turf:#6DB3E0"><img src="img/patch.svg" width="92" height="92" alt=""></div></div>
+<main>
+<section class="band" id="rules">
+<div class="in two">
+<img class="board" src="img/board-solved.webp" width="760" height="760" alt="A solved 6×6 board: six loners, one in every row, column and coloured turf, none touching" loading="lazy">
+<div class="text">
+<h2>Learn it in a minute</h2>
+<p>If you like queens puzzles or Star Battle, you already know the idea. The picture shows a solved board.</p>
+<ul class="rules">
+<li><b>One in every row and column</b>Six rows, six columns, six loners.</li>
+<li><b>One in every coloured turf</b>The thick lines show where each turf ends.</li>
+<li><b>Nobody touches</b>Not side by side, and not diagonally either.</li>
+</ul>
+<p>Every level has exactly one solution, and logic alone gets you there. You never have to guess.</p>
+</div>
+</div>
+</section>
+
+<section class="band modes" id="modes">
+<div class="in">
+<h2>Five ways to play</h2>
+<p>The solved board above is Classic. The other four each add a twist to the same rules.</p>
+</div>
+</section>
+<div class="grid">
+<article class="mode" style="background:var(--blue)">
+<div><h3>Plus One</h3><p>Two loners in every row, column and turf. They still can’t stand each other, so none of them touch.</p></div>
+<img class="board" src="img/board-twins.webp" width="760" height="760" alt="A 9×9 Plus One board with two loners in each finished turf" loading="lazy">
+</article>
+<article class="mode" style="background:var(--red)">
+<div><h3>Underpass</h3><p>Some turfs come in two parts, joined by an underpass. Together they get only one loner, so check both ends.</p></div>
+<img class="board" src="img/board-underpass.webp" width="760" height="760" alt="An Underpass board where curved tunnels join two parts of a turf" loading="lazy">
+</article>
+<article class="mode" style="background:var(--green)">
+<div><h3>Snitch</h3><p>A numbered square tells you how many loners are standing right next to it, diagonals included.</p></div>
+<img class="board" src="img/board-snitch.webp" width="760" height="760" alt="A Snitch board with two numbered squares that count the loners around them" loading="lazy">
+</article>
+<article class="mode" style="background:var(--purple)">
+<div><h3>Tip-off</h3><p>Every arrow points at exactly one loner somewhere along its line. Two arrows can point at the same one.</p></div>
+<img class="board" src="img/board-tipoff.webp" width="760" height="760" alt="A Tip-off board where dotted lines show where each arrow points" loading="lazy">
+</article>
+</div>
+
+<section class="band hints" id="hints">
+<div class="in two">
+<div class="text">
+<h2>Hints that tell you why</h2>
+<p>Stuck? A hint shows you where to look and explains the logic. Only when you tap again does it make the move for you.</p>
+<p>Street School teaches the same tricks in twelve short lessons you play on real boards. If one of them keeps catching you out, you can practise just that one.</p>
+</div>
+<div class="pair">
+<div class="phone"><img src="img/hint.webp" width="640" height="1216" alt="A hint outlines one square and explains why it has to stay empty" loading="lazy"></div>
+<div class="phone"><img src="img/academy.webp" width="640" height="1216" alt="The list of lessons in Street School, from The basics to Big takeover" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<section class="band daily">
+<div class="in two">
+<div class="pair">
+<div class="phone"><img src="img/home.webp" width="640" height="1216" alt="The home screen with two daily puzzles and a seven-day streak" loading="lazy"></div>
+<div class="phone"><img src="img/calendar.webp" width="640" height="1216" alt="The calendar of daily puzzles, with the solved ones marked" loading="lazy"></div>
+</div>
+<div class="text">
+<h2>Two new puzzles every day</h2>
+<p>One Classic and one Plus One, the same for everyone, so you can compare your time with friends. On Sundays there is an Underpass on top.</p>
+<p>Keep a streak going. One missed day a week is covered, and the calendar lets you catch up on past puzzles.</p>
+</div>
+</div>
+</section>
+
+<section class="band crew">
+<div class="in two">
+<div class="text">
+<h2>A crew worth unlocking</h2>
+<p>You start with Hood, alone. Solve puzzles to meet a punk, a crow, a TV with a bad attitude and many more.</p>
+<p>You also earn new themes, from neon city to film noir, and effects for the moment you win. Mix them as you like in the Locker.</p>
+</div>
+<div class="pair">
+<div class="phone"><img src="img/crew.webp" width="640" height="1216" alt="The Locker in the dark Neon theme, where you choose which characters are on the board" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2>Play it your way</h2>
+<ul class="facts">
+<li><b>75,000 levels</b>From quick 5×5 boards to 12×12 monsters, in easy, medium and hard.</li>
+<li><b>Works offline</b>Play on the train or on a plane. There is no account to make.</li>
+<li><b>No rush</b>Relaxed mode hides every timer.</li>
+<li><b>Less busywork</b>Auto-X crosses out squares that are ruled out, and undo takes back any move.</li>
+<li><b>Big boards, small phone</b>Pinch to zoom in when the squares get tiny.</li>
+<li><b>Easy to tell apart</b>Turn on turf patterns or the high contrast theme if colours are hard to see.</li>
+</ul>
+</div>
+</section>
+
+<section class="band price">
+<div class="in">
+<h2>Free to play, no subscription</h2>
+<div class="two">
+<div><h3>Free</h3><p>The first 50 levels of every size and difficulty, every daily and Sunday puzzle, all lessons and three hints a day. You can watch an ad for more hints, and there are ads between puzzles.</p></div>
+<div><h3>Full game</h3><p>One payment unlocks all levels, endless new puzzles and more characters, themes and win effects. It also removes the ads, and it’s yours for life.</p></div>
+</div>
+</div>
+</section>
 </main>
-<footer><a href="/no-plus-one/privacy/">Privacy policy</a></footer>
+<footer class="band" id="contact">
+<div class="in">
+<div>
+<h2>Say hello</h2>
+<p>Questions, ideas or a bug? Write to <a href="mailto:noplusonegame@gmail.com">noplusonegame@gmail.com</a>.</p>
+</div>
+<div class="links"><a href="privacy/">Privacy policy</a></div>
+</div>
+</footer>
 </body>
 </html>
