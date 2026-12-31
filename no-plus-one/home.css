@@ -1,0 +1,89 @@
+@font-face { font-family: "Bowlby One"; src: url(fonts/bowlby-one.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+/* The game's own Street colours, the same in light and dark mode. */
+:root { --ink: #16131f; --line: #0b0a10; --amber: #ffc41a; --amber-2: #f09a0a; --cream: #fff3d6; --red: #b0123b; --blue: #173aa6; --green: #0e6b4f; --purple: #5b2bb5; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3 { font-family: "Bowlby One", "Arial Black", Impact, sans-serif; font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(38px, 5.6vw, 68px); }
+h2 { font-size: clamp(29px, 3.8vw, 46px); }
+h3 { font-size: clamp(24px, 2.4vw, 31px); }
+p { margin: 14px 0 0; max-width: 34em; text-wrap: pretty; }
+.in { max-width: 1160px; margin: 0 auto; }
+.band { padding: clamp(52px, 7vw, 96px) max(20px, 4vw); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); align-items: center; }
+
+/* Top */
+.hero { background: linear-gradient(var(--amber), var(--amber-2)); padding: 0 max(20px, 4vw); overflow: hidden; }
+nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 650; }
+nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+nav .name { gap: 10px; font: 22px/1 "Bowlby One", "Arial Black", sans-serif; }
+nav .name img { width: 40px; }
+nav .links { display: flex; gap: 28px; }
+.top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 24px; }
+.top p { font-size: 19px; }
+.soon { display: inline-block; margin-top: 28px; padding: 13px 20px; border-radius: 14px; background: var(--ink); color: var(--amber); font-weight: 700; }
+.phones { display: flex; justify-content: center; height: clamp(400px, 44vw, 540px); }
+.phone { width: 100%; max-width: 300px; border: 9px solid var(--line); border-radius: 40px; background: var(--line); overflow: hidden; }
+.phone img { width: 100%; }
+.phones .phone { flex: none; width: clamp(214px, 22vw, 280px); align-self: flex-start; }
+.phones .back { margin: 56px 0 0 -44px; }
+.phones .front { position: relative; z-index: 1; }
+
+/* A strip of turfs, a loner on every other square, as nobody may touch */
+.strip { display: flex; justify-content: center; overflow: hidden; border-block: 8px solid var(--line); background: var(--line); }
+.strip div { flex: none; display: flex; width: 224px; height: 128px; margin-right: 8px; align-items: center; background: linear-gradient(90deg, transparent 111px, #0003 111px 113px, transparent 113px) var(--turf); }
+.strip img { width: 92px; margin-left: 10px; }
+
+/* Rules */
+.board { width: 100%; max-width: 440px; border-radius: 1.6%; }
+.rules { list-style: none; margin: 26px 0 0; padding: 0; }
+.rules li { padding: 14px 0; border-top: 2px solid var(--ink); }
+.rules b { display: block; font-size: 20px; line-height: 1.3; }
+
+/* Modes */
+.modes { background: var(--ink); color: var(--cream); padding-bottom: clamp(36px, 4vw, 56px); }
+.modes h2, .crew h2 { color: var(--amber); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--ink); color: var(--cream); }
+.mode { display: grid; justify-items: center; align-content: space-between; gap: 30px; padding: clamp(40px, 5vw, 68px) max(20px, 4vw); }
+.mode div { width: 100%; max-width: 440px; }
+.mode p { margin-top: 10px; }
+
+.pair { display: flex; align-items: flex-start; justify-content: center; gap: clamp(12px, 2vw, 24px); }
+.pair .phone { max-width: 270px; border-width: 7px; border-radius: 32px; }
+.pair .phone + .phone { margin-top: 44px; }
+.hints { background: var(--amber); }
+.daily { background: var(--red); color: var(--cream); }
+.crew { background: #1c0a42; color: var(--cream); }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); margin: 40px 0 0; padding: 0; list-style: none; }
+.facts li { border-top: 2px solid var(--ink); padding-top: 14px; }
+.facts b { display: block; font-size: 20px; line-height: 1.3; margin-bottom: 4px; }
+.price { background: var(--cream); }
+.price h3 { margin-bottom: 4px; }
+.price .two { align-items: start; margin-top: 32px; }
+footer { background: var(--ink); color: var(--cream); }
+footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; }
+footer h2 { color: var(--amber); }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+footer .links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 800px) {
+  .two, .top, .grid { grid-template-columns: minmax(0, 1fr); }
+  .top { gap: 36px; padding-top: 12px; }
+  .phones { height: 380px; }
+  .phones .phone { width: min(56vw, 230px); }
+  .phones .back { margin-left: -36px; }
+  .strip div { width: 176px; height: 100px; background-image: linear-gradient(90deg, transparent 87px, #0003 87px 89px, transparent 89px); }
+  .strip img { width: 74px; margin-left: 7px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .board { margin-inline: auto; }
+  .text { order: -1; }
+}
+@media (max-width: 560px) { nav .links a:not(.keep) { display: none; } nav .name { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
