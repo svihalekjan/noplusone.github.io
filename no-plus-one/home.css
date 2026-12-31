@@ -35,9 +35,11 @@ nav .links { display: flex; gap: 28px; }
 .phones .back { margin: 56px 0 0 -44px; }
 .phones .front { position: relative; z-index: 1; }
 
-/* A strip of turfs, a loner on every other square, as nobody may touch */
-.strip { display: flex; justify-content: center; overflow: hidden; border-block: 8px solid var(--line); background: var(--line); }
-.strip div { flex: none; display: flex; width: 224px; height: 128px; margin-right: 8px; align-items: center; background: linear-gradient(90deg, transparent 111px, #0003 111px 113px, transparent 113px) var(--turf); }
+/* A strip of turfs, a loner on every other square, as nobody may touch. It holds the same nine turfs three times and slides by one set, so the loop has no seam */
+.strip { overflow: hidden; border-block: 8px solid var(--line); background: var(--line); }
+.track { display: flex; width: max-content; animation: slide 70s linear infinite; }
+@keyframes slide { to { transform: translateX(-33.3333%); } }
+.track div { flex: none; display: flex; width: 224px; height: 128px; margin-right: 8px; align-items: center; background: linear-gradient(90deg, transparent 111px, #0003 111px 113px, transparent 113px) var(--turf); }
 .strip img { width: 92px; margin-left: 10px; }
 
 /* Rules */
@@ -79,11 +81,11 @@ footer .links a { display: inline-flex; align-items: center; min-height: 44px; }
   .phones { height: 380px; }
   .phones .phone { width: min(56vw, 230px); }
   .phones .back { margin-left: -36px; }
-  .strip div { width: 176px; height: 100px; background-image: linear-gradient(90deg, transparent 87px, #0003 87px 89px, transparent 89px); }
+  .track div { width: 176px; height: 100px; background-image: linear-gradient(90deg, transparent 87px, #0003 87px 89px, transparent 89px); }
   .strip img { width: 74px; margin-left: 7px; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .board { margin-inline: auto; }
   .text { order: -1; }
 }
 @media (max-width: 560px) { nav .links a:not(.keep) { display: none; } nav .name { font-size: 19px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .track { animation: none; } }
